@@ -244,6 +244,35 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 12px}
 .fc .f .s{width:8px;height:8px;border-radius:50%}
 .fc.lit{box-shadow:0 0 0 2px var(--navy),0 10px 24px rgba(0,42,68,.18)}
 .addN{width:100%;padding:9px;border-radius:12px;border:1px dashed var(--line);color:var(--skyd);font-weight:700}
+.board.nb{grid-template-columns:repeat(5,minmax(200px,1fr))}
+.nk{display:flex;gap:22px;margin-left:24px}
+.nk div{display:flex;flex-direction:column}
+.nk b{font:800 22px Manrope;color:var(--navy);font-variant-numeric:tabular-nums}
+.nk span{font-size:12px;color:var(--mute);font-weight:600}
+.fc .orig{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11.5px;font-weight:600;color:var(--teal);background:var(--tealb);padding:2px 8px;border-radius:10px}
+.fc .val{font:700 13px Manrope;color:var(--navy);font-variant-numeric:tabular-nums}
+.fc.fresh{animation:newc 1.4s var(--ease)}
+.mback{position:fixed;inset:0;z-index:70;background:rgba(0,26,42,.42);display:none;place-items:center;padding:16px}
+.mback.on{display:grid}
+.modal{position:relative;width:min(520px,100%);background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,26,42,.35);overflow:hidden;animation:vin .35s var(--ease)}
+.mh{position:relative;background:var(--navy);color:#fff;padding:18px 22px;isolation:isolate;overflow:hidden}
+.mh .gl{position:absolute;right:-30px;top:-40px;width:150px;height:150px;opacity:.1;z-index:-1}
+.mh b{font:800 19px Manrope}
+.mh small{display:block;color:rgba(255,255,255,.7);margin-top:2px}
+.mb{padding:18px 22px;display:grid;gap:14px}
+.mb label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.mb input,.mb select{font:500 14px Inter;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.mb input:focus,.mb select:focus{outline:2px solid var(--sky);border-color:var(--skyd)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chipsel{display:flex;gap:6px;flex-wrap:wrap}
+.chipsel button{padding:7px 12px;border-radius:18px;border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--mute)}
+.chipsel button.picked{background:var(--navy);border-color:var(--navy);color:#fff}
+.mf{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line2);background:#FAFBFC}
+.mf .mv{display:flex;gap:6px;flex-wrap:wrap}
+.mf .mv button{padding:7px 10px;border-radius:9px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--navy)}
+.safe{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--stage);color:var(--mute);font-size:12px;line-height:1.4}
+.safe svg{flex:none;margin-top:1px}
+.wtag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--mute);background:var(--stage);padding:3px 9px;border-radius:10px}
 
 /* ---------- gestão ---------- */
 .gband{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(600px 300px at 15% 0%,rgba(143,195,234,.18),transparent 70%),var(--navy);color:#fff;padding:24px 28px;isolation:isolate}
@@ -323,6 +352,7 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 12px}
   .gk{grid-template-columns:1fr 1fr}
   .donutWrap{flex-direction:column;align-items:flex-start}
   .toast{right:16px}
+  .nk{display:none}
   .nc{grid-template-columns:auto minmax(0,1fr)}.nc>.pill{display:none}
   .ur{grid-template-columns:44px minmax(0,1fr)}.ur>.pill{display:none}
   #prof .lg{display:none}
@@ -391,6 +421,14 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 12px}
     <div class="board" id="board"></div>
   </section>
 
+  <section class="view" id="v-novos">
+    <div class="fhead"><div><div class="t">Novos negócios</div></div>
+      <div class="nk" id="nk"></div>
+      <button class="btn pr" id="nNew" style="margin-left:auto">+ Novo card</button>
+    </div>
+    <div class="board nb" id="nboard"></div>
+  </section>
+
   <section class="view" id="v-gestao">
     <div class="gband">
       <div class="gtop"><div><div class="t" id="gT">Personal Lines · dezembro</div><div class="s" id="gS">10 consultores</div></div></div>
@@ -400,7 +438,7 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 12px}
     </div>
     <div class="cgrid">
       <div class="cc w2"><h3>Renovações por consultor<span class="leg"><span><i style="background:var(--teal)"></i>Renovadas</span><span><i style="background:var(--skyd)"></i>Em andamento</span><span><i style="background:var(--amberL)"></i>Precisam do consultor</span><span><i style="background:var(--red)"></i>Atrasadas</span></span></h3><div class="bars" id="cBars"></div></div>
-      <div class="cc"><h3>Até a cotação, quem conduziu</h3><div class="donutWrap" id="cWho"></div></div>
+      <div class="cc"><h3>Até o orçamento, quem conduziu</h3><div class="donutWrap" id="cWho"></div></div>
       <div class="cc"><h3>Tempo médio por etapa <span class="leg">dias</span></h3><div id="cStage"></div></div>
       <div class="cc"><h3>Taxa de conversão · 12 semanas</h3><div id="cConv"></div></div>
       <div class="cc"><h3>Motivos de perda</h3><div class="donutWrap" id="cLoss"></div></div>
@@ -433,7 +471,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmt=n=>n.toLocaleString('pt-BR');
 const brl=n=>'R$ '+n.toLocaleString('pt-BR');
 
-const ST={contatar:{l:'A contatar',g:'c'},agente:{l:'Com o assistente',g:'a'},enviada:{l:'Cotação enviada',g:'a'},negoc:{l:'Em negociação',g:'v'},valid:{l:'Aguardando validação',g:'v'},renov:{l:'Renovada',g:'r'}};
+const ST={contatar:{l:'A contatar',g:'c'},agente:{l:'Com o assistente',g:'a'},enviada:{l:'Orçamento enviado',g:'a'},negoc:{l:'Em negociação',g:'v'},valid:{l:'Aguardando validação',g:'v'},renov:{l:'Renovada',g:'r'}};
 const GC={c:'#9FB0BF',a:'#8FC3EA',v:'#F5A524',r:'#5FD3B0'};
 const GL={c:'a contatar',a:'com o agente',v:'precisa de você',r:'renovada'};
 const PCLS={c:'p-c',a:'p-a',v:'p-v',r:'p-r'};
@@ -459,7 +497,7 @@ const FEAT=[
   next:'Comparar a proposta que ele recebeu com a cobertura atual',when:'Hoje, até 16h',
   quote:[['Seg. Atlântica','Renovação · mesma cobertura',3480],['Horizonte Seguros','Franquia reduzida',3190],['Nobre Seguros','Carro reserva 30 dias',3320]],
   extra:['Condutores','+ neto, 19 anos (eventual)','w'],
-  conv:[['sep','2 de dezembro'],['ag','Bom dia, Sr. Antônio! Sou o assistente da Helena, aqui da Gallagher. A apólice do seu Corolla vence no dia 18. Posso preparar a renovação para o senhor?','09:12'],['in','Pode sim. Só uma coisa: meu neto vai dirigir de vez em quando.','10:40'],['ag','Anotado: condutor eventual de 19 anos. Vou incluir na cotação e te mando em seguida.','10:41'],['sep','10 de dezembro'],['ag','Sua renovação ficou em R$ 3.480 na Seg. Atlântica, com a mesma cobertura do ano passado e o seu neto incluído.','11:05'],['in','Achei caro. Um corretor aqui do bairro me passou 12% mais barato.','15:22'],
+  conv:[['sep','2 de dezembro'],['ag','Bom dia, Sr. Antônio! Sou o assistente da Helena, aqui da Gallagher. A apólice do seu Corolla vence no dia 18. Posso preparar a renovação para o senhor?','09:12'],['in','Pode sim. Só uma coisa: meu neto vai dirigir de vez em quando.','10:40'],['ag','Anotado: condutor eventual de 19 anos. Vou incluir no orçamento e te mando em seguida.','10:41'],['sep','10 de dezembro'],['ag','Sua renovação ficou em R$ 3.480 na Seg. Atlântica, com a mesma cobertura do ano passado e o seu neto incluído.','11:05'],['in','Achei caro. Um corretor aqui do bairro me passou 12% mais barato.','15:22'],
    ['hand','Pedido de desconto',['Quer manter a cobertura atual','Recebeu proposta 12% menor de outro corretor','Prefere ser chamado pela manhã']],
    ['co','Seu Antônio, boa tarde! Vi que o senhor recebeu outra proposta. Me manda uma foto dela que eu comparo as coberturas para o senhor?','15:40'],['in','Mando sim, Helena. Obrigado!','15:52']],
   past:{2024:['Renovou sem negociação','Seg. Atlântica · R$ 3.150','"Pode renovar igual, Helena."'],2025:['Renovou depois de negociar a franquia','Seg. Atlântica · R$ 3.290','Fechou em 3 dias, por telefone']}},
@@ -469,14 +507,14 @@ const FEAT=[
   extra:['Endereço novo','Pinheiros (informado na conversa)','w'],
   conv:[['sep','5 de dezembro'],['ag','Boa tarde, Dona Marta! Sou o assistente da Helena, da Gallagher. O seguro do seu apartamento vence no dia 20. Posso renovar nas mesmas condições?','14:02'],['in','Ah, eu me mudei em outubro! Agora estou em Pinheiros.','18:30'],
    ['hand','Mudança no bem segurado',['Mudou para Pinheiros em outubro','O endereço da apólice é o antigo','Prefere conversar por mensagem']],
-   ['co','Dona Marta, que bom saber! Me confirma o endereço completo que eu preparo a cotação do apartamento novo?','18:45']],
+   ['co','Dona Marta, que bom saber! Me confirma o endereço completo que eu preparo o orçamento do apartamento novo?','18:45']],
   past:{2024:['Renovou sem negociação','Nobre Seguros · R$ 1.090','Fechou no primeiro contato'],2025:['Renovou sem negociação','Nobre Seguros · R$ 1.180','Fechou no primeiro contato']}},
- {id:103,name:'Paulo Mendes',short:'Sr. Paulo',type:'Auto',bem:'Compass 2023',seg:'Horizonte Seguros',d:9,st:'valid',prem:4120,why:'Cotação pronta: falta a sua validação',
-  next:'Validar a cotação e enviar a proposta por e-mail',when:'Hoje',
+ {id:103,name:'Paulo Mendes',short:'Sr. Paulo',type:'Auto',bem:'Compass 2023',seg:'Horizonte Seguros',d:9,st:'valid',prem:4120,why:'Orçamento pronto: falta a sua validação',
+  next:'Validar o orçamento e enviar a proposta por e-mail',when:'Hoje',
   quote:[['Horizonte Seguros','Renovação · mesma cobertura',4260],['Seg. Atlântica','Mesma cobertura',4390],['Nobre Seguros','Franquia reduzida',4410]],
   extra:['Uso do veículo','Particular, sem alteração','w'],
   conv:[['sep','8 de dezembro'],['ag','Bom dia, Sr. Paulo! Sou o assistente da Helena, da Gallagher. A apólice do seu Compass vence no dia 23. Mudou algo no uso do carro este ano?','09:30'],['in','Nada, tudo igual.','09:48'],['ag','Perfeito. Já estou preparando a renovação e a Helena te envia a proposta por e-mail.','09:49'],
-   ['hand','Cotação pronta para validar',['Sem mudanças no veículo ou no uso','Melhor opção: Horizonte, R$ 4.260','Proposta formal vai por e-mail']]],
+   ['hand','Orçamento pronto para validar',['Sem mudanças no veículo ou no uso','Melhor opção: Horizonte, R$ 4.260','Proposta formal vai por e-mail']]],
   past:{2024:['Primeira contratação','Horizonte Seguros · R$ 3.870','Indicação do Sr. Antônio Ribeiro'],2025:['Renovou sem negociação','Horizonte Seguros · R$ 4.120','Fechou em 2 dias']}},
  {id:104,name:'Lúcia Andrade',short:'Dona Lúcia',type:'Vida',bem:'Vida individual',seg:'Aurora Seguros',d:12,st:'negoc',prem:2640,why:'Quer incluir a filha como beneficiária',
   next:'Explicar a inclusão de beneficiário e recotar',when:'Quarta, 14h',
@@ -486,12 +524,12 @@ const FEAT=[
    ['hand','Mudança de beneficiário',['Quer incluir a filha','Não citou mudança de capital','Pediu explicação do processo']]],
   past:{2024:['Renovou sem negociação','Aurora Seguros · R$ 2.480','"Pode manter tudo."'],2025:['Renovou sem negociação','Aurora Seguros · R$ 2.640','Fechou no primeiro contato']}}
 ];
-const LIVE={id:105,name:'Fernando Alves',short:'Sr. Fernando',type:'Auto',bem:'HR-V 2022',seg:'Seg. Atlântica',d:7,st:'negoc',prem:3760,why:'Pediu cotação em outra seguradora',
+const LIVE={id:105,name:'Fernando Alves',short:'Sr. Fernando',type:'Auto',bem:'HR-V 2022',seg:'Seg. Atlântica',d:7,st:'negoc',prem:3760,why:'Pediu orçamento em outra seguradora',
   next:'Cotar Horizonte e Nobre e responder até amanhã, 15h',when:'Amanhã, 15h',
   quote:[['Seg. Atlântica','Renovação · mesma cobertura',3890],['Horizonte Seguros','Mesma cobertura',3640],['Nobre Seguros','Carro reserva 15 dias',3710]],
   extra:['Preferência','Falar à tarde','w'],
   conv:[['sep','4 de dezembro'],['ag','Bom dia, Sr. Fernando! Sou o assistente da Helena, da Gallagher. A apólice do seu HR-V vence no dia 21. Posso preparar a renovação?','10:15'],['in','Pode. Mas prefiro que me chamem à tarde.','13:20'],['sep','hoje'],['ag','Boa tarde, Sr. Fernando! Sua renovação ficou em R$ 3.890 na Seg. Atlântica, mesma cobertura.','14:05'],['in','Minha filha disse que na Horizonte sai mais barato. Vocês conseguem cotar lá também?','14:31'],
-   ['hand','Pediu cotação em outra seguradora',['Quer manter a cobertura atual','Cita a Horizonte Seguros','Prefere ser chamado à tarde']]],
+   ['hand','Pediu orçamento em outra seguradora',['Quer manter a cobertura atual','Cita a Horizonte Seguros','Prefere ser chamado à tarde']]],
   past:{2024:['Renovou sem negociação','Seg. Atlântica · R$ 3.540','Fechou no primeiro contato'],2025:['Renovou depois de comparar duas seguradoras','Seg. Atlântica · R$ 3.760','Fechou em 4 dias']}};
 FEAT.forEach(f=>clients.push(f));
 let liveDone=false;
@@ -500,9 +538,9 @@ const g=c=>ST[c.st].g;
 
 /* ---------------- perfil e abas ---------------- */
 let prof='c',view='hoje';
-const TABS={c:[['hoje','Hoje'],['funil','Funil']],g:[['gestao','Equipe'],['funil','Funil']]};
+const TABS={c:[['hoje','Hoje'],['funil','Renovações'],['novos','Novos negócios']],g:[['gestao','Equipe'],['funil','Renovações'],['novos','Novos negócios']]};
 function renderTabs(){Q('#tabs').innerHTML=TABS[prof].map(([k,l])=>`<button data-v="${k}" class="${k===view?'on':''}">${l}</button>`).join('');}
-function show(v){view=v;renderTabs();QA('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));if(v==='funil')renderBoard();if(v==='gestao')renderG();}
+function show(v){view=v;renderTabs();QA('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));if(v==='funil')renderBoard();if(v==='gestao')renderG();if(v==='novos')renderNovos();}
 Q('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v);});
 Q('#prof').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.p===prof)return;prof=b.dataset.p;QA('#prof button').forEach(x=>x.classList.toggle('on',x===b));show(prof==='c'?'hoje':'gestao');});
 
@@ -596,7 +634,7 @@ function renderConv(){const c=cur;
     if(m[0]==='hand')return `<div class="hand" ${dl}><div class="hk"><span class="gl"></span>Assistente passou para a Helena · ${esc(m[1])}</div><ul>${m[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
     const who=m[0]==='in'?esc(c.name.split(' ')[0]):m[0]==='ag'?'<span class="gl"></span>Assistente':'Helena';
     return `<div class="msg ${m[0]}" ${dl}><small>${who}</small>${esc(m[1])}<span class="tm">${m[2]}</span></div>`;}).join('');
-  Q('#conv').innerHTML=`<div class="cvh"><span class="h">Conversa · WhatsApp</span><div class="leg"><span><i style="background:#fff;border:1px solid var(--line)"></i>Cliente</span><span><i style="background:var(--skyb);border:1px solid #D3E6F6"></i>Assistente</span><span><i style="background:var(--navy)"></i>Helena</span></div></div><div class="msgs">${html}</div>`;}
+  Q('#conv').innerHTML=`<div class="cvh"><span class="h">Conversa · WhatsApp <span class="wtag">só conversa · documentos vão por e-mail</span></span><div class="leg"><span><i style="background:#fff;border:1px solid var(--line)"></i>Cliente</span><span><i style="background:var(--skyb);border:1px solid #D3E6F6"></i>Assistente</span><span><i style="background:var(--navy)"></i>Helena</span></div></div><div class="msgs">${html}</div>`;}
 function renderSide(){const c=cur,gg=g(c);
   const nx=c.next||(c.st==='contatar'?'Primeiro contato do assistente':c.st==='agente'?'Assistente aguarda a resposta do cliente':c.st==='enviada'?'Lembrete do assistente se não houver resposta':'Renovação concluída');
   const wn=c.when||(c.st==='renov'?'—':'Automático · D'+Math.max(0,c.d-2));
@@ -604,7 +642,7 @@ function renderSide(){const c=cur,gg=g(c);
   if(c.extra)F.push(c.extra);
   const SRC={q:['src-q','Quiver'],w:['src-w','WhatsApp · conversa'],e:['src-e','E-mail']};
   let quote='';
-  if(c.quote&&c.st==='valid'||c.quote&&c.st==='negoc'){quote=`<div class="blk" id="qBlk"><h4>Cotação de renovação</h4><div class="q">${c.quote.map((q,i)=>`<button class="qo ${i===c._pick?'picked':''}" data-i="${i}"><span class="r"></span><div><div class="sn">${esc(q[0])}</div><div class="ss">${esc(q[1])}</div></div><div style="text-align:right"><div class="pr">${brl(q[2])}</div>${q[2]===Math.min(...c.quote.map(x=>x[2]))?'<div class="best">menor preço</div>':''}</div></button>`).join('')}</div><div style="margin-top:10px" id="qAct">${c._sent?`<div class="sent">✓ Proposta enviada por e-mail · ${c._sent}</div>`:`<button class="btn pr" id="qSend" style="width:100%;${c._pick==null?'opacity:.5':''}" ${c._pick==null?'disabled':''}>Validar e enviar por e-mail</button>`}</div></div>`;}
+  if(c.quote&&c.st==='valid'||c.quote&&c.st==='negoc'){quote=`<div class="blk" id="qBlk"><h4>Orçamento de renovação</h4><div class="q">${c.quote.map((q,i)=>`<button class="qo ${i===c._pick?'picked':''}" data-i="${i}"><span class="r"></span><div><div class="sn">${esc(q[0])}</div><div class="ss">${esc(q[1])}</div></div><div style="text-align:right"><div class="pr">${brl(q[2])}</div>${q[2]===Math.min(...c.quote.map(x=>x[2]))?'<div class="best">menor preço</div>':''}</div></button>`).join('')}</div><div style="margin-top:10px" id="qAct">${c._sent?`<div class="sent">✓ Proposta enviada por e-mail · ${c._sent}</div>`:`<button class="btn pr" id="qSend" style="width:100%;${c._pick==null?'opacity:.5':''}" ${c._pick==null?'disabled':''}>Validar e enviar por e-mail</button>`}<div class="safe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Proposta, documentos e dados pessoais seguem só por e-mail. O WhatsApp é usado apenas para a conversa.</div></div></div>`;}
   Q('#side').innerHTML=`<div class="blk next"><div class="gl"></div><h4>Próximo passo</h4><p>${esc(nx)}</p><div class="when">${esc(wn)}</div></div>${quote}<div class="blk"><h4>Dados<span class="leg"><span><i class="src-q"></i>Quiver</span><span><i class="src-w"></i>WhatsApp</span><span><i class="src-e"></i>E-mail</span></span></h4><dl class="fl">${F.map(f=>`<div class="fr" data-src="${f[2]}"><dt>${esc(f[0])}</dt><dd title="Origem: ${SRC[f[2]][1]}">${esc(f[1])}<i class="${SRC[f[2]][0]}"></i></dd></div>`).join('')}</dl></div>`;}
 function venc(d){const dt=new Date(2026,11,14+d);return dt.toLocaleDateString('pt-BR');}
 Q('#side').addEventListener('click',e=>{const o=e.target.closest('.qo');if(o){cur._pick=+o.dataset.i;renderSide();return;}
@@ -643,6 +681,57 @@ Q('#board').addEventListener('dragover',e=>{const col=e.target.closest('.col');i
 Q('#board').addEventListener('drop',e=>{const col=e.target.closest('.col');if(!col||dragId==null)return;e.preventDefault();const c=byId(dragId);if(c&&c.st!==col.dataset.k){c.st=col.dataset.k;refreshAll();renderBoard();const el=Q(`.fc[data-id="${c.id}"]`);if(el){el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),1400);}}dragId=null;});
 Q('#board').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){open[o.dataset.open]=true;return renderBoard();}const c=e.target.closest('.fc');if(c)openD(+c.dataset.id);});
 
+/* ---------------- novos negócios (CRM de seguros novos) ---------------- */
+const NCOL=[['lead','Lead'],['orc','Em orçamento'],['prop','Proposta enviada'],['fech','Fechado'],['perd','Perdido']];
+const NTIPOS=['Auto','Residencial','Vida','Viagem'];
+const NORIG=['Indicação de cliente','Indicação de colaborador','Amigo ou conhecido','Outro'];
+let nseq=500,nDrag=null,nEdit=null,nTipo='Auto';
+const NV=[
+ {n:'Beatriz Souto',t:'Viagem',o:'Indicação de cliente',p:'Antônio Ribeiro',v:420,st:'lead',x:'Ligar amanhã de manhã',own:0},
+ {n:'Carlos Meireles',t:'Auto',o:'Indicação de colaborador',p:'',v:3900,st:'lead',x:'Pedir dados do carro',own:2},
+ {n:'Sílvia Prates',t:'Residencial',o:'Indicação de cliente',p:'Marta Siqueira',v:1150,st:'orc',x:'Enviar orçamento até sexta',own:0},
+ {n:'Hugo Andrade',t:'Vida',o:'Amigo ou conhecido',p:'',v:2600,st:'orc',x:'Confirmar o capital',own:4},
+ {n:'Renata Lobo',t:'Auto',o:'Indicação de cliente',p:'Paulo Mendes',v:4300,st:'prop',x:'Aguardar retorno',own:0},
+ {n:'Lauro Fontana',t:'Viagem',o:'Indicação de colaborador',p:'',v:380,st:'fech',x:'Apólice emitida',own:0},
+ {n:'Ingrid Matos',t:'Residencial',o:'Amigo ou conhecido',p:'',v:980,st:'fech',x:'Apólice emitida',own:6},
+ {n:'Mirela Campos',t:'Auto',o:'Outro',p:'',v:3600,st:'perd',x:'Fechou com outra corretora',own:0}].map(c=>({...c,id:nseq++}));
+const mineN=()=>prof==='g'?NV:NV.filter(c=>c.own===0);
+function renderNovos(){const L=mineN();const open=L.filter(c=>['lead','orc','prop'].includes(c.st));
+  Q('#nk').innerHTML=`<div><b>${open.length}</b><span>em aberto</span></div><div><b>${brl(open.reduce((a,c)=>a+c.v,0))}</b><span>prêmio em aberto</span></div><div><b>${L.filter(c=>c.st==='fech').length}</b><span>fechados no mês</span></div>`;
+  Q('#nboard').innerHTML=NCOL.map(([k,l])=>{const C=L.filter(c=>c.st===k);
+    return `<div class="col" data-k="${k}"><div class="colh"><b>${l}</b><span class="num">${C.length}</span></div><div class="cards">${C.map(ncard).join('')}${k==='lead'?`<button class="addN" data-new="1">+ Novo card</button>`:''}</div></div>`;}).join('');
+  NV.forEach(c=>delete c.fresh);}
+function ncard(c){const own=prof==='g'?`<span class="ini">${ini(CONS[c.own])}</span>${CONS[c.own].split(' ')[0]}`:'Você';
+  return `<div class="fc ${c.fresh?'fresh':''}" draggable="true" data-nid="${c.id}"><div class="k"><span>${esc(c.t)}</span><span class="val">${brl(c.v)}</span></div><div class="n">${esc(c.n)}</div><div class="b">${esc(c.x||'')}</div><span class="orig">${esc(c.o)}${c.p?' · '+esc(c.p):''}</span><div class="f"><span class="o">${own}</span><span class="s" style="background:${c.st==='fech'?'var(--teal)':c.st==='perd'?'var(--grayL)':'var(--skyd)'}"></span></div></div>`;}
+const NB=Q('#nboard');
+NB.addEventListener('dragstart',e=>{const c=e.target.closest('.fc');if(!c)return;nDrag=+c.dataset.nid;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(nDrag));}catch(_){}});
+NB.addEventListener('dragend',()=>QA('#nboard .col').forEach(x=>x.classList.remove('over')));
+NB.addEventListener('dragover',e=>{const col=e.target.closest('.col');if(!col)return;e.preventDefault();QA('#nboard .col').forEach(x=>x.classList.toggle('over',x===col));});
+NB.addEventListener('drop',e=>{const col=e.target.closest('.col');if(!col||nDrag==null)return;e.preventDefault();const c=NV.find(x=>x.id===nDrag);if(c&&c.st!==col.dataset.k){c.st=col.dataset.k;c.fresh=true;}nDrag=null;renderNovos();});
+NB.addEventListener('click',e=>{if(e.target.closest('[data-new]'))return openN(null);const c=e.target.closest('.fc');if(c)openN(NV.find(x=>x.id===+c.dataset.nid));});
+Q('#nNew').onclick=()=>openN(null);
+const nm=document.createElement('div');nm.className='mback';nm.id='nm';
+nm.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mh"><div class="gl"></div><b id="nmT">Novo card</b><small>Seguro novo · fora da fila de renovações</small><button class="x" id="nmX" aria-label="Fechar" style="color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mb"><label>Cliente<input id="fN" placeholder="Nome do cliente" autocomplete="off"></label>
+<div><div style="font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:6px">Tipo de seguro</div><div class="chipsel" id="fT">${NTIPOS.map(t=>`<button type="button" data-t="${t}">${t}</button>`).join('')}</div></div>
+<div class="two"><label>Origem<select id="fO">${NORIG.map(o=>`<option>${o}</option>`).join('')}</select></label><label>Indicado por<input id="fP" placeholder="Opcional" autocomplete="off"></label></div>
+<div class="two"><label>Prêmio estimado (R$)<input id="fV" type="number" min="0" step="10" placeholder="0"></label><label>Próximo passo<input id="fX" placeholder="Ex.: ligar amanhã" autocomplete="off"></label></div></div>
+<div class="mf"><div class="mv" id="fMv"></div><div style="display:flex;gap:8px;margin-left:auto"><button class="btn" id="nmC">Cancelar</button><button class="btn pr" id="nmS">Salvar</button></div></div></div>`;
+document.body.appendChild(nm);
+function setTipo(t){nTipo=t;QA('#fT button').forEach(b=>b.classList.toggle('picked',b.dataset.t===t));}
+Q('#fT').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTipo(b.dataset.t);});
+function openN(c){nEdit=c;Q('#nmT').textContent=c?c.n:'Novo card';Q('#fN').value=c?c.n:'';Q('#fN').style.borderColor='';setTipo(c?c.t:'Auto');Q('#fO').value=c?c.o:NORIG[0];Q('#fP').value=c?c.p:'';Q('#fV').value=c?c.v:'';Q('#fX').value=c?c.x:'';
+  Q('#fMv').innerHTML=c?NCOL.filter(([k])=>k!==c.st).map(([k,l])=>`<button data-mv="${k}">→ ${l}</button>`).join(''):'';
+  nm.classList.add('on');setTimeout(()=>Q('#fN').focus(),50);}
+function closeN(){nm.classList.remove('on');}
+function saveN(st){const n=Q('#fN').value.trim();if(!n){Q('#fN').style.borderColor='var(--red)';Q('#fN').focus();return;}
+  const d={n,t:nTipo,o:Q('#fO').value,p:Q('#fP').value.trim(),v:Math.max(0,+Q('#fV').value||0),x:Q('#fX').value.trim()};
+  if(nEdit){Object.assign(nEdit,d);if(st)nEdit.st=st;nEdit.fresh=true;}else NV.push({...d,id:nseq++,st:'lead',own:0,fresh:true});
+  closeN();if(view!=='novos')show('novos');else renderNovos();}
+Q('#nmS').onclick=()=>saveN();Q('#nmC').onclick=closeN;Q('#nmX').onclick=closeN;
+nm.addEventListener('click',e=>{if(e.target===nm)closeN();const m=e.target.closest('[data-mv]');if(m)saveN(m.dataset.mv);});
+nm.addEventListener('keydown',e=>{if(e.key==='Escape')closeN();if(e.key==='Enter'&&e.target.tagName==='INPUT')saveN();});
+
 /* ---------------- gestão ---------------- */
 seed=97;
 const TEAM=CONS.map((n,i)=>{const T=ri(92,114);const r=Math.round(T*(.27+rnd()*.08));const v=ri(3,8);const t=i===0?1:ri(0,3);const p=ri(1,4);const a=T-r-v-t-p;
@@ -658,7 +747,7 @@ function agg(){const L=gSel==null?TEAM:[TEAM[gSel]];const sum=k=>L.reduce((a,c)=
 function renderG(){
   Q('#chips').innerHTML=`<button class="chip ${gSel==null?'on':''}" data-i="">Equipe</button>`+TEAM.map((c,i)=>`<button class="chip ${gSel===i?'on':''}" data-i="${i}">${c.n.split(' ')[0]}</button>`).join('');
   const A=agg();A.conv=Math.round(A.wk[11]);Q('#gT').textContent=gSel==null?'Personal Lines · dezembro':TEAM[gSel].n;Q('#gS').textContent=gSel==null?'10 consultores · '+fmt(A.T)+' renovações no mês':'Consultor · '+A.T+' renovações no mês';
-  const K=[['late',A.t,'','renovações atrasadas'],['days',A.days.toFixed(1).replace('.',','),' dias','do contato ao fechamento'],['conv',A.conv,'%','taxa de conversão'],['ag',A.who[0],'%','conduzidas pelo assistente até a cotação']];
+  const K=[['late',A.t,'','renovações atrasadas'],['days',A.days.toFixed(1).replace('.',','),' dias','do contato ao fechamento'],['conv',A.conv,'%','taxa de conversão'],['ag',A.who[0],'%','conduzidas pelo assistente até o orçamento']];
   Q('#gk').innerHTML=K.map(([k,v,u,l])=>`<button class="kpi" data-k="${k}"><b class="num">${v}<em>${u}</em></b><span>${l}</span></button>`).join('');
   bars();donut('#cWho',[['Assistente sozinho',A.who[0],'#22689E'],['Assistente + consultor',A.who[1],'#8FC3EA'],['Só o consultor',A.who[2],'#C9D6E2']]);
   stageBars(A.st);line(A.wk);donut('#cLoss',[['Preço',A.loss[0],'#A84E06'],['Trocou de corretora',A.loss[1],'#F5A524'],['Vendeu o bem',A.loss[2],'#8FC3EA'],['Sem resposta',A.loss[3],'#C9D6E2']]);
@@ -677,7 +766,7 @@ function donut(sel,parts){const R=52,C=2*Math.PI*R;let off=0;let s=`<svg viewBox
   parts.forEach(([l,v,c])=>{const len=C*v/100;s+=`<circle class="arc" r="${R}" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${Math.max(0,len-2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`;off+=len;});
   s+=`</g><text x="75" y="80" text-anchor="middle" style="font:800 22px Manrope;fill:#002A44">${parts[0][1]}%</text></svg>`;
   Q(sel).innerHTML=s+`<div class="dl">${parts.map(([l,v,c])=>`<div><i style="background:${c}"></i>${l}<b>${v}%</b></div>`).join('')}</div>`;}
-function stageBars(st){const N=['Contato → resposta','Resposta → cotação','Cotação → aceite','Aceite → proposta'];const W=360,H=168,L=128,max=4;let s=`<svg viewBox="0 0 ${W} ${H}">`;
+function stageBars(st){const N=['Contato → resposta','Resposta → orçamento','Orçamento → aceite','Aceite → proposta'];const W=360,H=168,L=128,max=4;let s=`<svg viewBox="0 0 ${W} ${H}">`;
   st.forEach((v,i)=>{const y=i*40+8,w=(W-L-36)*v/max;s+=`<text class="axis" x="0" y="${y+15}">${N[i]}</text><rect x="${L}" y="${y+3}" width="${W-L-36}" height="16" rx="8" fill="#EEF2F6"/><rect x="${L}" y="${y+3}" width="${w.toFixed(1)}" height="16" rx="8" fill="${i===2?'#F5A524':'#22689E'}"><animate attributeName="width" from="0" to="${w.toFixed(1)}" dur=".7s" fill="freeze" calcMode="spline" keySplines=".23 1 .32 1"/></rect><text class="vl" x="${(L+w+6).toFixed(1)}" y="${y+16}">${v.toFixed(1).replace('.',',')}</text>`;});
   Q('#cStage').innerHTML=s+'</svg>';}
 function line(wk){const W=360,H=170,l=28,b=24,t=10,min=70,max=100;const X=i=>l+i*(W-l-10)/11,Y=v=>t+(max-v)*(H-t-b)/(max-min);
@@ -690,7 +779,7 @@ function line(wk){const W=360,H=170,l=28,b=24,t=10,min=70,max=100;const X=i=>l+i
   ['S1','S4','S8','S12'].forEach((w,j)=>{const i=[0,3,7,11][j];s+=`<text class="axis" x="${X(i)}" y="${H-6}" text-anchor="middle">${w}</text>`;});
   Q('#cConv').innerHTML=s+'</svg>';}
 function lateT(){seed=gSel==null?501:600+gSel;const rows=[];const L=gSel==null?TEAM.map((c,i)=>[c,i]).filter(x=>x[0].t>0):[[TEAM[gSel],gSel]];
-  L.forEach(([c,i])=>{for(let k=0;k<c.t;k++)rows.push([pick(FN)+' '+pick(LN),pick(['Auto','Auto','Residencial','Vida']),c.n,ri(1,6),pick(['Aguardando resposta do cliente','Negociação de preço','Cotação em outra seguradora','Documento pendente'])]);});
+  L.forEach(([c,i])=>{for(let k=0;k<c.t;k++)rows.push([pick(FN)+' '+pick(LN),pick(['Auto','Auto','Residencial','Vida']),c.n,ri(1,6),pick(['Aguardando resposta do cliente','Negociação de preço','Orçamento em outra seguradora','Documento pendente'])]);});
   rows.sort((a,b)=>b[3]-a[3]);
   Q('#lateT').innerHTML=rows.length?rows.slice(0,6).map(r=>`<tr><td style="font-weight:600">${esc(r[0])}</td><td>${r[1]}</td><td><span class="who"><span class="av" style="width:24px;height:24px;font-size:10px">${ini(r[2])}</span>${esc(r[2].split(' ')[0])}</span></td><td class="late">${r[3]} ${r[3]>1?'dias':'dia'}</td><td>${esc(r[4])}</td></tr>`).join(''):`<tr><td colspan="5" style="color:var(--mute)">Nenhuma renovação atrasada.</td></tr>`;}
 
@@ -701,6 +790,7 @@ if(noSplash){const sp=Q('#splash');sp&&sp.remove();}else{setTimeout(()=>Q('#spla
 renderTabs();show('hoje');renderK();ringSVG();renderNeed();
 if(P.get('view')==='gestao'){prof='g';QA('#prof button').forEach(x=>x.classList.toggle('on',x.dataset.p==='g'));show('gestao');}
 if(P.get('view')==='funil')show('funil');
+if(P.get('view')==='novos')show('novos');if(P.has('newcard'))setTimeout(()=>Q('#nNew').click(),300);
 if(P.has('open'))openD(+P.get('open'));
 if(P.get('live')!=='0')setTimeout(liveEvent,splashT+(P.has('livefast')?300:9000));
 })();
